@@ -1,0 +1,41 @@
+@startuml
+'https://plantuml.com/use-case-diagram
+left to right direction
+
+:Cliente: as cli
+:Cassiere: as cas
+:Titolare:  as t
+:Tesserato: as tess
+
+tess --|> cli
+
+rectangle Biglietteria {
+    (Acquistare biglietto) as acBi
+    (Selezione posti) as selP
+    (Consultare incassi) as inc
+    (Impostare programmazione) as prog
+    (Effettuare pagamento) as pay
+    (pagare con carta) as card
+    (pagare con in contanti) as cash
+    (applicare codice sconto) as disc
+    (Prenotare posti in anticipo) as prenAnt
+}
+
+note right of inc {
+    RNF: riservatezza del controllo incasssi
+}
+
+cli --> acBi
+cas -- acBi
+selP <.. acBi  : <<include>>
+acBi ..> pay : <<include>>
+
+pay <|-- card
+pay <|-- cash
+acBi <.. disc : <<extend>>
+
+t -- prog
+t -- inc
+tess - prenAnt
+
+@enduml
