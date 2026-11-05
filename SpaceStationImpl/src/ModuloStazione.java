@@ -7,17 +7,10 @@ public abstract class ModuloStazione {
         this.massaTonnellate = massaTonnellate;
     }
 
-    public String getCodice() {
-        return codice;
-    }
-
-    public double getMassaTonnellate() {
-        return massaTonnellate;
-    }
-
+    public String getCodice() { return codice; }
+    public double getMassaTonnellate() { return massaTonnellate; }
     public abstract double consumoEnergetico();
-
     public String descrizione() {
-        return null;
+        return codice + " (" + massaTonnellate + " t): " + consumoEnergetico() + " kW";
     }
 }

@@ -8,6 +8,6 @@ public class SerraIdroponica extends ModuloStazione {
 
     @Override
     public double consumoEnergetico() {
-        return 0;
+        return 0.8 * superficieColtivata;
     }
 }

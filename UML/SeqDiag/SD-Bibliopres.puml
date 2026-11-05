@@ -1,0 +1,27 @@
+@startuml
+''partecipanti
+actor Bibliotecario as b
+participant System as s
+
+autonumber
+''1) biblio inserisce la matricola del socio
+b -> s : insertMatricola(socio)
+''2) il sistema mostra dati del socio
+s --> b : datiSocio
+
+''Il biblio inserisce il codice del libro
+b -> s : addCodiceLibro(codice)
+
+activate s
+s -> s : checkAvailability(codice)
+''il sistema verifica disponibilità
+''e registra prestito
+alt libro disponibile
+s-->b :  disponibile
+else libro non disponibilie
+s-->b :  NonDisponibile
+end
+deactivate s
+
+
+@enduml

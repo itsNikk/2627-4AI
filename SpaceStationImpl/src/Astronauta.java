@@ -21,46 +21,39 @@ public class Astronauta {
         this.numSubordinati = 0;
     }
 
-    public String getNome() {
-        return nome;
-    }
-
-    public ModuloAbitativo getAlloggio() {
-        return alloggio;
-    }
-
-    public void setAlloggio(ModuloAbitativo m) {
-        this.alloggio = m;
-    }
-
-    public int getNumEsperimenti() {
-        return numEsperimenti;
-    }
-
+    public String getNome() { return nome; }
+    public ModuloAbitativo getAlloggio() { return alloggio; }
+    public void setAlloggio(ModuloAbitativo m) { this.alloggio = m; }
+    public int getNumEsperimenti() { return numEsperimenti; }
     public boolean haPostoPerEsperimenti() {
-        return false;
+        return numEsperimenti < esperimenti.length;
     }
-
     public boolean partecipaA(Esperimento e) {
-        return false;
+        if (!haPostoPerEsperimenti()) {
+            return false;
+        }
+        esperimenti[numEsperimenti] = e;
+        numEsperimenti++;
+        return true;
     }
-
-    public int getNumSubordinati() {
-        return numSubordinati;
-    }
-
+    public int getNumSubordinati() { return numSubordinati; }
     public boolean aggiungiSubordinato(Astronauta a) {
-        return false;
+        if (a == this) {
+            return false;
+        }
+        if (numSubordinati == subordinati.length) {
+            return false;
+        }
+        for (int i = 0; i < numSubordinati; i++) {
+            if (subordinati[i] == a) {
+                return false;
+            }
+        }
+        subordinati[numSubordinati] = a;
+        numSubordinati++;
+        return true;
     }
-
-    public void riceviMessaggio(String testo) {
-    }
-
-    public int getNumMessaggi() {
-        return numMessaggi;
-    }
-
-    public String getMessaggio(int i) {
-        return null;
-    }
+    public void riceviMessaggio(String testo) { }
+    public int getNumMessaggi() { return numMessaggi; }
+    public String getMessaggio(int i) { return null; }
 }

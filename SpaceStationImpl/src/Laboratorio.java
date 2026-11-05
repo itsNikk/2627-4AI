@@ -10,20 +10,24 @@ public class Laboratorio extends ModuloStazione {
         this.numEsperimenti = 0;
     }
 
-    public int getNumEsperimenti() {
-        return numEsperimenti;
-    }
-
+    public int getNumEsperimenti() { return numEsperimenti; }
     public boolean avviaEsperimento(Esperimento e) {
-        return false;
+        if (numEsperimenti == esperimenti.length) {
+            return false;
+        }
+        for (int i = 0; i < numEsperimenti; i++) {
+            if (esperimenti[i] == e) {
+                return false;
+            }
+        }
+        esperimenti[numEsperimenti] = e;
+        numEsperimenti++;
+        return true;
     }
-
-    public int esperimentiInCorso() {
-        return 0;
-    }
+    public int esperimentiInCorso() { return 0; }
 
     @Override
     public double consumoEnergetico() {
-        return 0;
+        return 5.0 + 2.0 * numEsperimenti;
     }
 }

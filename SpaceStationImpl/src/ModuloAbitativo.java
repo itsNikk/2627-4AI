@@ -15,15 +15,32 @@ public class ModuloAbitativo extends ModuloStazione {
     }
 
     public boolean aggiungiOccupante(Astronauta a) {
-        return false;
+        if (numOccupanti == occupanti.length) return false;
+        if (a.getAlloggio() != null) return false;
+
+        occupanti[numOccupanti] = a;
+        numOccupanti++;
+        a.setAlloggio(this);
+        return true;
     }
 
     public boolean rimuoviOccupante(Astronauta a) {
+        for (int i = 0; i < numOccupanti; i++) {
+            if (occupanti[i] == a) {
+                for (int j = i; j < numOccupanti - 1; j++) {
+                    occupanti[j] = occupanti[j + 1];
+                }
+                occupanti[numOccupanti - 1] = null;
+                numOccupanti--;
+                a.setAlloggio(null);
+                return true;
+            }
+        }
         return false;
     }
 
     @Override
     public double consumoEnergetico() {
-        return 0;
+        return 3.0 + 1.5 * numOccupanti;
     }
 }
