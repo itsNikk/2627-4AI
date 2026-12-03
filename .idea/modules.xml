@@ -4,6 +4,7 @@
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/2627-4AI.iml" filepath="$PROJECT_DIR$/.idea/2627-4AI.iml" />
       <module fileurl="file://$PROJECT_DIR$/AcquarioImpl/AcquarioImpl.iml" filepath="$PROJECT_DIR$/AcquarioImpl/AcquarioImpl.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Eccezioni/Eccezioni.iml" filepath="$PROJECT_DIR$/Eccezioni/Eccezioni.iml" />
       <module fileurl="file://$PROJECT_DIR$/OfficinaVulc/OfficinaVulc.iml" filepath="$PROJECT_DIR$/OfficinaVulc/OfficinaVulc.iml" />
       <module fileurl="file://$PROJECT_DIR$/SpaceStationImpl/SpaceStationImpl.iml" filepath="$PROJECT_DIR$/SpaceStationImpl/SpaceStationImpl.iml" />
     </modules>
