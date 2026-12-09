@@ -4,7 +4,7 @@ public class Batteria {
     private String codiceHovercar;
     private int lettureCorrotte;
 
-    //ctrl+d
+    //ctrl+d = duplica riga
     private final int MIN_CARICA = 0;
     private final int MAX_CARICA = 100;
 
@@ -22,6 +22,7 @@ public class Batteria {
         //this.carica = caricIniziale;
     }
 
+    //setCarica sotto mentite spoglie...
     public void aggiorna(int valore) {
         if (!(valore >= MIN_CARICA && valore <= MAX_CARICA)) {
             throw new IllegalArgumentException("Lettura corrotta:" + valore);
@@ -41,6 +42,5 @@ public class Batteria {
     public int getCarica() {
         return carica;
     }
-    //setCarica
 
 }
