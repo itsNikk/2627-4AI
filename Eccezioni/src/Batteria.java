@@ -31,6 +31,9 @@ public class Batteria {
     }
 
    /* public void aggiorna(int valore) {
+           //!(valore >= MIN_CARICA && valore <= MAX_CARICA)
+           //equivalente a (per DeMorgan)
+           // valore < MIN_CARICA || valore > MAX_CARICA
         if (!(valore >= MIN_CARICA && valore <= MAX_CARICA)) {
             System.out.println("Lettura corrotta: " + valore);
             lettureCorrotte++;
