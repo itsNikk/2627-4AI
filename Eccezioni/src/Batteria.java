@@ -25,7 +25,7 @@ public class Batteria {
     //setCarica sotto mentite spoglie...
     public void aggiorna(int valore) {
         if (!(valore >= MIN_CARICA && valore <= MAX_CARICA)) {
-            throw new IllegalArgumentException("Lettura corrotta:" + valore);
+            throw new IllegalArgumentException("Lettura corrotta: " + valore);
         }
         this.carica = valore;
     }
@@ -46,4 +46,9 @@ public class Batteria {
         return carica;
     }
 
+    /*
+    @Override
+    public String toString() {
+        return String.valueOf(getCarica());
+    }*/
 }
