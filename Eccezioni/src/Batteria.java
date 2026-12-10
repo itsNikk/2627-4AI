@@ -45,6 +45,13 @@ public class Batteria {
     public int getCarica() {
         return carica;
     }
+    public int getLettureCorrotte(){
+        return lettureCorrotte;
+    }
+
+    public void incrementTotCorrotte() {
+        lettureCorrotte++;
+    }
 
     /*
     @Override
